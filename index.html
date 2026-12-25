@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e2e8e5" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141b19" media="(prefers-color-scheme:dark)">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Library</title>
@@ -14,6 +16,9 @@
 @media(prefers-color-scheme:dark){:root{--wall:#141b19;--panel:#1e2724;--ink:#e6edea;--soft:#a3b3ad;--line:#3a4742;--board:#6d5442;--edge:#46362b;--accent:#a9bfff;--on:#111a33;--ribbon:#ec4a58;--bad:#ff9a9f}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+button{touch-action:manipulation}
 body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -29,6 +34,8 @@ header p{margin:0;color:var(--soft);flex:1 1 160px}
 .tools input{flex:1 1 220px;min-width:0}
 input,select,textarea{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--panel);width:100%}
 .tools select{width:auto}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;margin:0 -4px}
 .tabs button{flex:none;min-height:44px;padding:6px 12px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;color:var(--soft)}
 .tabs [aria-pressed=true]{color:var(--ink);border-color:var(--accent);font-weight:600}
@@ -40,7 +47,8 @@ h2 span{color:var(--soft);font-weight:400}
 .shelf{display:flex;flex-wrap:wrap;gap:0 2px;padding:0 10px;background:repeating-linear-gradient(to bottom,transparent 0 216px,var(--board) 216px 226px,var(--edge) 226px 230px,transparent 230px 236px)}
 .slot{height:236px;padding-bottom:20px;display:flex;align-items:flex-end}
 .book{position:relative;display:flex;flex-direction:column;align-items:center;border:0;border-radius:2px 2px 0 0;padding:12px 0 10px;cursor:pointer;background:var(--c);color:var(--t);box-shadow:inset 2px 0 0 #ffffff2e,inset -3px 0 0 #00000030;transition:transform .15s}
-.book:hover,.book:focus-visible{transform:translateY(-8px)}
+.book:focus-visible,.book:active{transform:translateY(-8px)}
+@media(hover:hover){.book:hover{transform:translateY(-8px)}}
 .book b,.book i{writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 .95rem/1.15 var(--spine)}
 .book b{flex:1 1 auto;min-height:0;max-height:100%}
 .book.long b{white-space:normal;text-align:center;max-width:2.3em;overflow-wrap:anywhere}
@@ -56,7 +64,7 @@ td button{border:0;background:none;padding:0;text-align:left;font-weight:600;cur
 .gate h1{margin-bottom:8px}
 dialog{border:1px solid var(--line);border-radius:6px;background:var(--wall);color:var(--ink);width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px}
 dialog::backdrop{background:#0b100ea6}
-dialog h2{margin:0 0 12px;font-size:1.4rem}
+dialog h2{outline:0;margin:0 0 12px;font-size:1.4rem}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form label{display:block;font-size:.9rem;font-weight:600;min-width:0}
 .form .full{grid-column:1/-1}
@@ -69,7 +77,38 @@ dialog h2{margin:0 0 12px;font-size:1.4rem}
 #toast button{border:0;background:none;min-height:44px;padding:0 12px;font-weight:700;cursor:pointer;text-decoration:underline}
 footer{margin-top:40px;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 a{color:var(--accent)}
-@media(max-width:620px){.wrap{padding:16px 12px 96px}.opt{display:none}.tools select{flex:1}.form{gap:10px}.shelf{padding:0 6px}}
+/* phones, upright or sideways */
+@media(max-width:620px),(max-height:480px){
+  .wrap{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  header{align-items:baseline}
+  header .pri{position:fixed;z-index:3;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));min-height:52px;padding:8px 20px;box-shadow:0 4px 16px #0006}
+  .tools{margin:12px 0 4px}
+  .tools input{flex:1 1 100%}
+  .tools select,.tools .btn{flex:1 1 0;min-width:0}
+  .tabs{position:sticky;top:0;z-index:2;background:var(--wall);margin:0 calc(-1*max(16px,env(safe-area-inset-right))) 0 calc(-1*max(16px,env(safe-area-inset-left)));padding:4px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .tabs::-webkit-scrollbar{display:none}
+  h2{margin-top:20px}
+  .shelf{padding:0 6px}
+  thead{display:none}
+  table,tbody{display:block}
+  table{margin-top:8px}
+  tr{display:grid;grid-template-columns:1fr auto;gap:0 12px;position:relative;padding:12px 0;border-bottom:1px solid var(--line)}
+  td{padding:0;border:0;min-width:0;overflow-wrap:anywhere}
+  td.opt{display:none}
+  td.stars{display:block;text-align:right}
+  td.st,td.au{color:var(--soft);font-size:.9rem}
+  td.st{order:1;text-align:right}td.ti{order:0}td.au{order:2}td.stars{order:3}
+  td button{text-decoration:none}
+  td button::after{content:"";position:absolute;inset:0} /* the whole row opens the book */
+  .gate{margin-top:8vh;padding-bottom:24px}
+  .gate .btn{width:100%}
+  dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;padding:0;overscroll-behavior:contain}
+  dialog form{min-height:100%;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  dialog .row{position:sticky;bottom:0;margin:auto -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--wall);border-top:1px solid var(--line)}
+  .form{padding-bottom:16px}
+  #toast{bottom:calc(80px + env(safe-area-inset-bottom));width:max-content}
+}
+@media(max-width:350px){.row .btn{padding:8px 10px}.form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.book{transition:none}}
 </style>
 </head>
@@ -328,7 +367,7 @@ function spine(b){const h=hash(b.title+b.author),[c,t]=CLOTH[h%CLOTH.length],w=b
   const long=b.title.length>16;return`<div class="slot"><button class="book${b.status==='Reading'?' now':''}${long?' long':''}" data-id="${E(b.id)}" aria-label="${E(b.title+(b.author?' by '+b.author:''))}" title="${E(b.title+(b.author?'\n'+b.author:''))}" style="--c:${c};--t:${t};width:${long?Math.max(w,48):w}px;height:${(long?180:164)+(h>>8)%(long?20:40)}px"><b>${E(b.title)}</b>${b.author?`<i>${E(b.author.split(/\s+/).pop())}</i>`:''}</button></div>`}
 const shelf=l=>`<div class="shelf">${l.map(spine).join('')}</div>`;
 const stars=n=>n?`<span role="img" aria-label="${n} out of 5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`:'';
-const table=l=>`<table><thead><tr><th>Title</th><th>Author</th><th class="opt">Series</th><th>Status</th><th class="opt">Rating</th><th class="opt">Owned</th></tr></thead><tbody>${l.map(b=>`<tr><td><button data-id="${E(b.id)}">${E(b.title)}</button></td><td>${E(b.author)}</td><td class="opt">${E(b.series)}</td><td>${E(b.status)}</td><td class="opt">${stars(b.rating)}</td><td class="opt">${b.owned?'Yes':'No'}</td></tr>`).join('')}</tbody></table>`;
+const table=l=>`<table><thead><tr><th>Title</th><th>Author</th><th class="opt">Series</th><th>Status</th><th class="opt">Rating</th><th class="opt">Owned</th></tr></thead><tbody>${l.map(b=>`<tr><td class="ti"><button data-id="${E(b.id)}">${E(b.title)}</button></td><td class="au">${E(b.author)}</td><td class="opt">${E(b.series)}</td><td class="st">${E(b.status)}</td><td class="opt stars">${stars(b.rating)}</td><td class="opt">${b.owned?'Yes':'No'}</td></tr>`).join('')}</tbody></table>`;
 function results(){const l=found(),shown=V.status?l.filter(b=>b.status===V.status):l,box=$('#out');if(!box)return;
   for(const t of document.querySelectorAll('.tabs button')){const s=t.dataset.s;t.setAttribute('aria-pressed',s===V.status);t.textContent=`${s||'All'} ${s?l.filter(b=>b.status===s).length:l.length}`}
   if(!S.books.length)box.innerHTML=S.base?'<div class="empty"><h2>Your shelves are empty</h2><p>Add the book you are reading now, or one you have been meaning to start.</p><button class="btn pri" data-a="add">Add a book</button></div>':'<p class="empty">Opening your library…</p>';
@@ -355,14 +394,14 @@ let toastT=0;function toast(m,undo){const t=$('#toast');t.innerHTML=`<span>${E(m
 
 function edit(id){const old=S.books.find(b=>b.id===id),b=old||norm({status:V.status||'Want to read',added:today()}),d=$('#dlg');
   const list=k=>[...new Set(S.books.map(x=>x[k]).filter(Boolean))].sort().map(v=>`<option value="${E(v)}">`).join('');
-  d.innerHTML=`<form><h2 id="dlgT">${old?'Edit book':'Add a book'}</h2><div class="form">
+  d.innerHTML=`<form><h2 id="dlgT" tabindex="-1"${old?' autofocus':''}>${old?'Edit book':'Add a book'}</h2><div class="form">
   <label class="full">Title<input name="title" required maxlength="500" value="${E(b.title)}"${old?'':' autofocus'}></label>
   <label>Author<input name="author" maxlength="300" list="authors" value="${E(b.author)}"></label><label>Series<input name="series" maxlength="300" list="series" value="${E(b.series)}"></label>
   <label>Status<select name="status">${STATUS.map(s=>`<option${s===b.status?' selected':''}>${s}</option>`).join('')}</select></label>
   <label>Rating<select name="rating"><option value="">Not rated</option>${[5,4,3,2,1].map(n=>`<option value="${n}"${n===b.rating?' selected':''}>${'★'.repeat(n)} ${n}</option>`).join('')}</select></label>
   <label>Started<input type="date" name="started" value="${b.started}"></label><label>Finished<input type="date" name="finished" value="${b.finished}"></label>
   <label>Pages<input type="number" name="pages" min="1" max="99999" inputmode="numeric" value="${b.pages??''}"></label><label class="check"><input type="checkbox" name="owned"${b.owned?' checked':''}>I own a copy</label>
-  <label class="full">Tags<input name="tags" maxlength="1000" placeholder="fantasy, reread" value="${E(b.tags)}"></label>
+  <label class="full">Tags<input name="tags" autocapitalize="none" maxlength="1000" placeholder="fantasy, reread" value="${E(b.tags)}"></label>
   <label class="full">Notes<textarea name="notes" rows="4" maxlength="30000">${E(b.notes)}</textarea></label></div>
   <datalist id="authors">${list('author')}</datalist><datalist id="series">${list('series')}</datalist>
   <div class="row"><button class="btn pri">${old?'Save changes':'Add book'}</button><button type="button" class="btn" data-x="close">Cancel</button><span class="gap"></span>${old?'<button type="button" class="btn bad" data-x="del">Delete</button>':''}</div></form>`;
