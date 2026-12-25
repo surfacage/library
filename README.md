@@ -1,6 +1,6 @@
 # library
 
-A private shelf for tracking books, in a single file, `index.html`. Each book can have an author, series, status, rating, page count, dates, tags and notes. Books show as spines on shelves or as a list.
+A private app for tracking books, in a single file, `index.html`. Each book can have an author, series, status, rating, page count, dates, tags and notes. Books show in a list you can search, sort and filter by status.
 
 Everything is saved in the owner's OneDrive, in the `Books` sheet of `Code/Library/library.xlsx`. The app creates the folder and workbook on first sign-in. Rows can be edited in Excel, and columns you add are kept. Other sheets, formulas and custom formatting are not kept when the app saves, so put those in a different workbook.
 
