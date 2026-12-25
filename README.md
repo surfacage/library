@@ -11,6 +11,15 @@ Everything is saved in the owner's OneDrive, in the `Books` sheet of `Code/Libra
 3. Make sure the registration accepts personal Microsoft accounts, which is the only kind the app signs in.
 4. Open the page, sign in and allow access to your files.
 
+## Add from a photo (optional)
+
+Photograph a cover, a spine or a whole shelf, and Claude lists the books for you to check and save.
+
+1. In the [Claude Console](https://platform.claude.com), create a workspace for this app, set a low monthly spend limit, and create an API key inside it.
+2. In the app, choose **Add from photo** and paste the key. Do this once in each browser. If Dream Pantry already has a key in the same browser, the app offers to use that one.
+
+The key is kept in that browser's local storage and sent only to Anthropic. **Never commit it to this repo.** Photos are scaled down, sent to the Claude API to be read, and not saved in OneDrive. The model is set by `CLAUDE_MODEL`. If it declines a photo, the request falls back to another Claude model.
+
 ## Settings
 
 - `clientId`: the application ID. It is a public identifier, not a secret.
