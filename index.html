@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#e2e8e5" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#141b19" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#6fb1e6" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#060920" media="(prefers-color-scheme:dark)">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Library</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='5' width='7' height='21' fill='%237a2230'/%3E%3Crect x='12' y='9' width='6' height='17' fill='%23c98a1b'/%3E%3Crect x='19' y='4' width='8' height='22' fill='%231f3f8a'/%3E%3Crect x='2' y='26' width='28' height='3' fill='%235b4636'/%3E%3C/svg%3E">
 <style>
-:root{--wall:#e2e8e5;--panel:#f6f8f7;--ink:#17231f;--soft:#4c5c56;--line:#b9c5c0;--board:#5b4636;--edge:#3f3025;--accent:#1f3f8a;--on:#fff;--ribbon:#c3202f;--bad:#a01c28;
-  --spine:"Avenir Next Condensed","Roboto Condensed","Arial Narrow","Helvetica Neue",sans-serif}
-@media(prefers-color-scheme:dark){:root{--wall:#141b19;--panel:#1e2724;--ink:#e6edea;--soft:#a3b3ad;--line:#3a4742;--board:#6d5442;--edge:#46362b;--accent:#a9bfff;--on:#111a33;--ribbon:#ec4a58;--bad:#ff9a9f}}
+:root{--wall:#fff;--panel:#fff;--ink:#1b1b22;--soft:#555b66;--line:#bfc6d2;--board:#f1ece0;--edge:#b5ab95;--shade:#1b2a4a4d;--accent:#1747a6;--on:#fff;--ribbon:#d0202e;--bad:#b01525;--sky1:#6fb1e6;--sky2:#cfe6f8;--cloud:#ffffffe6;
+  --spine:"Adobe Garamond Pro","EB Garamond",Garamond,"Apple Garamond","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Noto Serif",serif}
+/* dark: the same page as a night sky */
+@media(prefers-color-scheme:dark){:root{--wall:#0c1230;--panel:#172048;--ink:#f3f1e8;--soft:#b8bedb;--line:#46528a;--board:#d6cfbd;--edge:#8d8570;--shade:#0009;--accent:#ffd466;--on:#1f1800;--ribbon:#ff5a5f;--bad:#ffa3a0;--sky1:#060920;--sky2:#22307a;--cloud:#5566b84d}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -22,15 +23,19 @@ button{touch-action:manipulation}
 body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 96px}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-h1{font:700 2.1rem/1.1 var(--spine);margin:0;letter-spacing:-.01em}
-header p{margin:0;color:var(--soft);flex:1 1 160px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 96px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(closest-side,var(--cloud),transparent) 4% 88%/300px 90px,radial-gradient(closest-side,var(--cloud),transparent) 16% 110%/380px 120px,radial-gradient(closest-side,var(--cloud),transparent) 58% 40%/260px 60px,radial-gradient(closest-side,var(--cloud),transparent) 70% 105%/460px 130px,radial-gradient(closest-side,var(--cloud),transparent) 98% 70%/320px 100px,linear-gradient(var(--sky1),var(--sky2) 72%,var(--wall));background-repeat:no-repeat}
+.hero>.art{position:absolute;left:50%;top:14px;transform:rotate(14deg)}
+@media(min-width:621px) and (max-width:880px){.hero>.art{display:none}}
+.art{display:block;flex:none;overflow:visible;filter:drop-shadow(5px 7px 5px var(--shade))}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;max-width:1180px;margin:0 auto;padding:36px 20px 44px}
+h1{font:400 4rem/1 var(--spine);margin:0;letter-spacing:-.02em}
+header p{margin:0;flex:1 1 160px;font:italic 1.2rem/1.3 var(--spine)}
 .btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--panel);cursor:pointer}
 .btn:hover{border-color:var(--ink)}
 .pri{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
 .bad{color:var(--bad)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
 .tools input{flex:1 1 220px;min-width:0}
 input,select,textarea{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--panel);width:100%}
 .tools select{width:auto}
@@ -41,30 +46,38 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .tabs [aria-pressed=true]{color:var(--ink);border-color:var(--accent);font-weight:600}
 .note{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 16px;margin:16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .note p{margin:0;flex:1 1 220px}
-h2{font:600 1.15rem/1.3 var(--spine);margin:28px 0 0}
-h2 span{color:var(--soft);font-weight:400}
-/* each row of books is 236px tall: 216px of space, a 14px board and a 6px gap */
-.shelf{display:flex;flex-wrap:wrap;gap:0 2px;padding:0 10px;background:repeating-linear-gradient(to bottom,transparent 0 216px,var(--board) 216px 226px,var(--edge) 226px 230px,transparent 230px 236px)}
+h2{font:400 2rem/1.15 var(--spine);margin:32px 0 0;letter-spacing:-.01em}
+h2 span{color:var(--soft);font-size:1.2rem;font-style:italic;letter-spacing:0;margin-left:4px}
+/* each row of books is 236px tall: 216px of space, a 13px stone shelf and its 7px shadow */
+.shelf{display:flex;flex-wrap:wrap;gap:0 2px;padding:0 10px;background:repeating-linear-gradient(to bottom,transparent 0 216px,var(--board) 216px 225px,var(--edge) 225px 229px,var(--shade) 229px,transparent 236px)}
 .slot{height:236px;padding-bottom:20px;display:flex;align-items:flex-end}
-.book{position:relative;display:flex;flex-direction:column;align-items:center;border:0;border-radius:2px 2px 0 0;padding:12px 0 10px;cursor:pointer;background:var(--c);color:var(--t);box-shadow:inset 2px 0 0 #ffffff2e,inset -3px 0 0 #00000030;transition:transform .15s}
+.deco{margin:0 12px 0 20px}
+.book{position:relative;display:flex;flex-direction:column;align-items:center;border:0;border-radius:2px 2px 0 0;padding:20px 0 14px;cursor:pointer;color:var(--t);box-shadow:inset 2px 0 1px #ffffff40,inset -4px 0 3px #0000002e,4px 0 6px -1px var(--shade);transition:transform .15s;
+  background:linear-gradient(transparent 8px,var(--g) 8px 10px,transparent 10px 12px,var(--g) 12px 13px,transparent 13px),linear-gradient(to top,transparent 5px,var(--g) 5px 7px,transparent 7px),var(--c)}
+.book.eye{padding-top:38px;color:#1b1b22;outline:1px solid #00000024;outline-offset:-1px;background:linear-gradient(var(--c) 28px,#fff 28px)}
 .book:focus-visible,.book:active{transform:translateY(-8px)}
 @media(hover:hover){.book:hover{transform:translateY(-8px)}}
-.book b,.book i{writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 .95rem/1.15 var(--spine)}
+.book b,.book i{writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 1rem/1.1 var(--spine)}
 .book b{flex:1 1 auto;min-height:0;max-height:100%}
-.book.long b{white-space:normal;text-align:center;max-width:2.3em;overflow-wrap:anywhere}
-.book i{flex:0 0 auto;max-height:38%;font-weight:400;font-size:.8rem;margin-top:8px}
+.book.long b{white-space:normal;text-align:center;max-width:2.3em;overflow-wrap:break-word}
+.book.xl b{max-width:3.4em}
+.book.w1 b{font-size:.8rem}
+.book.w2 b{font-size:.64rem}
+.book:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.book i{flex:0 0 auto;max-height:38%;font-weight:400;font-style:italic;font-size:.88rem;margin-top:8px}
 .book.now::after{content:"";position:absolute;right:7px;top:100%;width:9px;height:19px;margin-top:-1px;background:var(--ribbon);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
 table{width:100%;border-collapse:collapse;margin-top:16px}
 th{text-align:left;font-weight:600;color:var(--soft);font-size:.9rem}
 th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td button{border:0;background:none;padding:0;text-align:left;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere}
 .empty{padding:48px 0;max-width:46ch}
-.gate{max-width:420px;margin:12vh auto 0;padding:0 20px}
+.gatehero{min-height:100vh;min-height:100dvh}
+.gate{max-width:440px;margin:0 auto;padding:10vh 20px 40px}
 .gate .shelf{margin-bottom:24px}
 .gate h1{margin-bottom:8px}
 dialog{border:1px solid var(--line);border-radius:6px;background:var(--wall);color:var(--ink);width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px}
 dialog::backdrop{background:#0b100ea6}
-dialog h2{outline:0;margin:0 0 12px;font-size:1.4rem}
+dialog h2{outline:0;margin:0 0 12px;font-size:1.9rem}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form label{display:block;font-size:.9rem;font-weight:600;min-width:0}
 .form .full{grid-column:1/-1}
@@ -77,7 +90,7 @@ dialog h2{outline:0;margin:0 0 12px;font-size:1.4rem}
 #toast button{border:0;background:none;min-height:44px;padding:0 12px;font-weight:700;cursor:pointer;text-decoration:underline}
 footer{margin-top:40px;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 a{color:var(--accent)}
-.acts{display:flex;gap:8px}
+.acts{display:flex;gap:8px;position:relative;z-index:1}
 .fine{color:var(--soft);font-size:.9rem}
 .link{border:0;background:none;padding:12px 4px;margin:-12px 0;color:var(--accent);text-decoration:underline;cursor:pointer}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
@@ -96,9 +109,13 @@ a{color:var(--accent)}
 .found p{margin:0;font-size:.9rem;color:var(--soft)}.found p.bad{color:var(--bad)}
 .btn:disabled{opacity:.55;cursor:default}
 /* phones, upright or sideways */
+@media(max-width:359px){.hero>.art{opacity:0}.gate .deco{display:none}}
 @media(max-width:620px),(max-height:480px){
-  .wrap{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-  header{align-items:baseline}
+  .wrap{padding:0 max(16px,env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  header{align-items:baseline;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left))}
+  h1{font-size:3rem}
+  header p{flex-basis:100%}
+  .hero>.art{display:block;left:auto;right:16px;top:max(12px,env(safe-area-inset-top));width:105px;height:82px}
   .acts{position:fixed;z-index:3;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
   .acts .btn{min-height:52px;padding:8px 16px;box-shadow:0 4px 16px #0006}
   .tools{margin:12px 0 4px}
@@ -106,7 +123,7 @@ a{color:var(--accent)}
   .tools select,.tools .btn{flex:1 1 0;min-width:0}
   .tabs{position:sticky;top:0;z-index:2;background:var(--wall);margin:0 calc(-1*max(16px,env(safe-area-inset-right))) 0 calc(-1*max(16px,env(safe-area-inset-left)));padding:4px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
   .tabs::-webkit-scrollbar{display:none}
-  h2{margin-top:20px}
+  h2{margin-top:20px;font-size:1.7rem}
   .shelf{padding:0 6px}
   thead{display:none}
   table,tbody{display:block}
@@ -119,8 +136,10 @@ a{color:var(--accent)}
   td.st{order:1;text-align:right}td.ti{order:0}td.au{order:2}td.stars{order:3}
   td button{text-decoration:none}
   td button::after{content:"";position:absolute;inset:0} /* the whole row opens the book */
-  .gate{margin-top:8vh;padding-bottom:24px}
+  .gate{padding-top:max(6vh,env(safe-area-inset-top))}
   .gate .btn{width:100%}
+  .gate .shelf{flex-wrap:nowrap;overflow:hidden}
+  .gate .deco{margin:0 0 0 12px}
   dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;padding:0;overscroll-behavior:contain}
   dialog form{min-height:100%;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
   dialog .row{position:sticky;bottom:0;margin:auto -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--wall);border-top:1px solid var(--line)}
@@ -271,7 +290,7 @@ const FOLDER=['Code','Library'],BOOK='library.xlsx',SHEET='Books'; // where the 
 /* ------------------------------ */
 const GRAPH='https://graph.microsoft.com/v1.0',KEY='library.state';
 const STATUS=['Reading','Want to read','Read','Unfinished'];
-const CLOTH=[['#7a2230','#f8e9dc'],['#1f3f8a','#e8eefc'],['#c98a1b','#221703'],['#2f6348','#e9f5ec'],['#d9d3c4','#23211c'],['#3a3550','#ece8fb'],['#a63f27','#fff1ea'],['#74a7b8','#0d2029']];
+const CLOTH=[['#1747a6','#fff'],['#b3202c','#fff'],['#f2b51d','#231a00'],['#0d7a6f','#fff'],['#5b2c83','#fff'],['#2d6b2f','#fff'],['#e8752b','#231000'],['#6db9e2','#06202f']];
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -285,6 +304,33 @@ const hash=s=>{let h=7;for(const c of s)h=(h*31+c.codePointAt(0))>>>0;return h};
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const day=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')&&!isNaN(Date.parse(v))?v:'';
 const whole=(v,max)=>{const n=Math.round(parseFloat(v));return n>0&&n<=max?n:null};
+
+/* ---------- specimens: drawn here so the app stays one file ---------- */
+{const pt=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
+// nautilus, cut in half: a logarithmic spiral that triples in width each turn, with a wall between chambers
+const B=Math.log(3)/(2*Math.PI),END=5.6*Math.PI,at=(t,k=1)=>{const r=58*Math.exp(B*(t-END))*k,a=t+.35;return[74+r*Math.cos(a),58+r*Math.sin(a)]};
+let rim='';for(let t=END;t>END-2*Math.PI;t-=.12)rim+='L'+pt(...at(t));
+let coil='';for(let t=END-6*Math.PI;t<=END;t+=.12)coil+=(coil?'L':'M')+pt(...at(t));
+let walls='';for(let t=END-1.1;t>END-4*Math.PI;t-=.27){const a=at(t),b=at(t-2*Math.PI),m=at(t-.24,.66);walls+=`M${pt(...a)}Q${pt(...m)} ${pt(...b)}`}
+const flutes=(y,h)=>[27,35,43,51,59].map(x=>`<rect x="${x}" y="${y}" width="4" height="${h}" rx="2" fill="#8d8471" opacity=".55"/>`).join('');
+const wing=`<path d="M70 50C78 20 106 2 135 7 140 27 127 53 101 59 88 62 76 60 70 56Z" fill="#141a2e"/><path d="M73 50C82 25 104 10 128 13 130 28 119 47 98 53 87 56 78 55 73 53Z" fill="url(#g-wing)"/><path d="M70 57C85 58 106 61 113 74 117 90 101 103 88 98 78 92 72 76 70 63Z" fill="#141a2e"/><path d="M74 61C86 62 101 65 106 75 108 86 98 95 89 92 81 87 76 75 74 65Z" fill="url(#g-wing)"/><path d="M74 51 126 16M75 52 121 34M76 54 104 51M76 63 104 77M76 65 92 90" stroke="#141a2e" stroke-width="1" opacity=".6"/><g fill="#fff"><circle cx="131" cy="15" r="1.6"/><circle cx="131" cy="23" r="1.6"/><circle cx="127" cy="33" r="1.6"/><circle cx="109" cy="82" r="1.5"/><circle cx="104" cy="91" r="1.5"/></g>`;
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="g-sea" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#bfe6fb"/><stop offset=".35" stop-color="#3f93d1"/><stop offset="1" stop-color="#0c2f66"/></radialGradient>
+<radialGradient id="g-ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#04122e" stop-opacity=".6"/></radialGradient>
+<linearGradient id="g-brass"><stop offset="0" stop-color="#7a5514"/><stop offset=".35" stop-color="#ffe9a3"/><stop offset=".6" stop-color="#c8942b"/><stop offset="1" stop-color="#5f400c"/></linearGradient>
+<linearGradient id="g-stone"><stop offset="0" stop-color="#cfc6b2"/><stop offset=".3" stop-color="#fffdf6"/><stop offset=".65" stop-color="#e2dac8"/><stop offset="1" stop-color="#9c927d"/></linearGradient>
+<radialGradient id="g-shell" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f6d9b4"/><stop offset="1" stop-color="#c9824a"/></radialGradient>
+<radialGradient id="g-wing" gradientUnits="userSpaceOnUse" cx="78" cy="54" r="58"><stop offset="0" stop-color="#9fe8ff"/><stop offset=".5" stop-color="#2b8fe6"/><stop offset="1" stop-color="#1540a8"/></radialGradient>
+<clipPath id="c-ball"><circle cx="60" cy="62" r="45"/></clipPath>
+<symbol id="a-globe" viewBox="0 0 120 160"><path d="M56 116h8v26h-8z" fill="url(#g-brass)"/><path d="M28 156c0-9 14-15 32-15s32 6 32 15z" fill="url(#g-brass)"/><path d="M83 14A53 53 0 1 1 37 110" fill="none" stroke="url(#g-brass)" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="62" r="45" fill="url(#g-sea)"/><g clip-path="url(#c-ball)"><g fill="#6fa644" stroke="#3f6b23" stroke-width=".8"><path d="M48 46q9-5 19-1 6 1 11 3l4 10q4 6 11 7-1 8-9 14-3 5-3 11-1 10-9 15-6 3-8-4-1-8-4-14 1-9-3-13-10 2-15-3-5-8-1-16z"/><path d="M46 40q-2-6 4-8 2-7 9-11 7 1 6 6l8 2q12-5 34 6l4 28q-9 2-14-6-6 2-10-5-8-1-13-7-6 1-12-3-8 3-16-2z"/><path d="M8 56q14 2 19 12 2 9-6 17-3 5-4 13-12-14-9-42z"/><path d="M93 82q3-1 3 5t-4 7q-3-6 1-12z"/></g><g fill="none" stroke="#fff" stroke-width=".7" opacity=".45"><ellipse cx="60" cy="62" rx="18" ry="45"/><ellipse cx="60" cy="62" rx="36" ry="45"/><path d="M60 17v90M15 62h90M20 40h80M20 84h80"/></g></g><circle cx="60" cy="62" r="45" fill="url(#g-ball)"/><circle cx="83" cy="14" r="4" fill="url(#g-brass)"/><circle cx="37" cy="110" r="4" fill="url(#g-brass)"/></symbol>
+<symbol id="a-shell" viewBox="0 0 136 112"><path d="M${pt(...at(END))}${rim}Z" fill="url(#g-shell)"/><path d="${walls}" fill="none" stroke="#a3602f" stroke-width="1.4" stroke-linecap="round"/><path d="${coil}" fill="none" stroke="#8a4a20" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="a-column" viewBox="0 0 90 190"><path d="M25 40h40l3 128H22z" fill="url(#g-stone)"/>${flutes(46,116)}<path d="M14 178h62v12H14zM18 167h54v11H18z" fill="url(#g-stone)" stroke="#a69c86" stroke-width=".7"/><path d="M10 8h70v9H10z" fill="url(#g-stone)" stroke="#a69c86" stroke-width=".7"/><path d="M16 17h58v12q-29 11-58 0z" fill="url(#g-stone)"/><g fill="#f4eee0" stroke="#8d8471" stroke-width="1.4"><circle cx="17" cy="29" r="12"/><circle cx="73" cy="29" r="12"/><g fill="none"><path d="M17 22a7 7 0 1 0 7 7 5 5 0 0 0-9 0 3 3 0 0 0 4 2"/><path d="M73 22a7 7 0 1 1-7 7 5 5 0 0 1 9 0 3 3 0 0 1-4 2"/></g></g></symbol>
+<symbol id="a-ruin" viewBox="0 0 90 100"><path d="M24 22l9-9 7 8 10-14 8 11 8-4 2 64H22z" fill="url(#g-stone)"/>${flutes(30,44)}<path d="M14 88h62v12H14zM18 77h54v11H18z" fill="url(#g-stone)" stroke="#a69c86" stroke-width=".7"/></symbol>
+<symbol id="a-butterfly" viewBox="0 0 140 110">${wing}<g transform="matrix(-1 0 0 1 140 0)">${wing}</g><path d="M70 42Q64 24 52 16M70 42Q76 24 88 16" fill="none" stroke="#141a2e" stroke-width="1.4"/><circle cx="52" cy="16" r="2"/><circle cx="88" cy="16" r="2"/><ellipse cx="70" cy="62" rx="3.6" ry="22" fill="#2a2320"/><circle cx="70" cy="42" r="4" fill="#2a2320"/></symbol>
+</defs></svg>`)}
+const ART={globe:[108,144],shell:[126,104],column:[83,175],ruin:[86,96],butterfly:[140,110]}; // width and height on screen
+const art=n=>`<svg class="art" width="${ART[n][0]}" height="${ART[n][1]}" aria-hidden="true"><use href="#a-${n}"/></svg>`;
+const SPECIMEN={Reading:'globe','Want to read':'shell',Read:'column',Unfinished:'ruin'};
 
 /* ---------- records and merging (as in the pantry app) ---------- */
 function toStatus(v){v=txt(v);return STATUS.find(s=>s.toLowerCase()===v.toLowerCase())||(/unfin|dnf|abandon/i.test(v)?'Unfinished':/^(read|finished|done)$/i.test(v)?'Read':/reading/i.test(v)?'Reading':'Want to read')}
@@ -383,8 +429,8 @@ const SORTS={title:['Title',(a,b)=>a.title.localeCompare(b.title)],author:['Auth
 if(!SORTS[V.sort])V.sort='title';
 const found=()=>{const w=V.q.toLowerCase().split(/\s+/).filter(Boolean);return S.books.filter(b=>{const t=[b.title,b.author,b.series,b.tags,b.notes].join(' ').toLowerCase();return w.every(x=>t.includes(x))}).sort(SORTS[V.sort][1])};
 function spine(b){const h=hash(b.title+b.author),[c,t]=CLOTH[h%CLOTH.length],w=b.pages?Math.round(Math.min(62,Math.max(30,24+b.pages/18))):34+(h>>4)%12;
-  const long=b.title.length>16;return`<div class="slot"><button class="book${b.status==='Reading'?' now':''}${long?' long':''}" data-id="${E(b.id)}" aria-label="${E(b.title+(b.author?' by '+b.author:''))}" title="${E(b.title+(b.author?'\n'+b.author:''))}" style="--c:${c};--t:${t};width:${long?Math.max(w,48):w}px;height:${(long?180:164)+(h>>8)%(long?20:40)}px"><b>${E(b.title)}</b>${b.author?`<i>${E(b.author.split(/\s+/).pop())}</i>`:''}</button></div>`}
-const shelf=l=>`<div class="shelf">${l.map(spine).join('')}</div>`;
+  const n=b.title.length,long=n>12,xl=n>22,word=Math.max(...b.title.split(/\s+/).map(x=>x.length));return`<div class="slot"><button class="book${(h>>13)%3?'':' eye'}${b.status==='Reading'?' now':''}${long?' long':''}${xl?' xl':''}${word>11?' w2':word>9?' w1':''}" data-id="${E(b.id)}" aria-label="${E(b.title+(b.author?' by '+b.author:''))}" title="${E(b.title+(b.author?'\n'+b.author:''))}" style="--c:${c};--t:${t};--g:${t==='#fff'?'#f0cf7a':'#00000059'};width:${Math.max(w,xl?66:long?48:0)}px;height:${(long?180:164)+(h>>8)%(long?20:40)}px"><b>${E(b.title)}</b>${b.author?`<i>${E(b.author.split(/\s+/).pop())}</i>`:''}</button></div>`}
+const shelf=(l,s)=>`<div class="shelf">${l.map(spine).join('')}<div class="slot deco">${art(SPECIMEN[s]||'globe')}</div></div>`;
 const stars=n=>n?`<span role="img" aria-label="${n} out of 5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`:'';
 const table=l=>`<table><thead><tr><th>Title</th><th>Author</th><th class="opt">Series</th><th>Status</th><th class="opt">Rating</th><th class="opt">Owned</th></tr></thead><tbody>${l.map(b=>`<tr><td class="ti"><button data-id="${E(b.id)}">${E(b.title)}</button></td><td class="au">${E(b.author)}</td><td class="opt">${E(b.series)}</td><td class="st">${E(b.status)}</td><td class="opt stars">${stars(b.rating)}</td><td class="opt">${b.owned?'Yes':'No'}</td></tr>`).join('')}</tbody></table>`;
 function results(){const l=found(),shown=V.status?l.filter(b=>b.status===V.status):l,box=$('#out');if(!box)return;
@@ -392,9 +438,9 @@ function results(){const l=found(),shown=V.status?l.filter(b=>b.status===V.statu
   if(!S.books.length)box.innerHTML=S.base?'<div class="empty"><h2>Your shelves are empty</h2><p>Add the book you are reading now, or one you have been meaning to start. You can also photograph a cover or a whole shelf.</p></div>':'<p class="empty">Opening your library…</p>';
   else if(!shown.length)box.innerHTML=`<p class="empty">${V.q?'No books match your search.':'No books here yet.'}</p>`;
   else if(V.view==='list')box.innerHTML=table(shown);
-  else box.innerHTML=(V.status?[V.status]:STATUS).map(s=>[s,shown.filter(b=>b.status===s)]).filter(x=>x[1].length).map(([s,g])=>`<section><h2>${s} <span>${g.length}</span></h2>${shelf(g)}</section>`).join('')}
+  else box.innerHTML=(V.status?[V.status]:STATUS).map(s=>[s,shown.filter(b=>b.status===s)]).filter(x=>x[1].length).map(([s,g])=>`<section><h2>${s} <span>${g.length}</span></h2>${shelf(g,s)}</section>`).join('')}
 function render(){if(!auth.acc)return;
-  if(!$('#out')){$('#app').innerHTML=`<div class="wrap"><header><h1>Library</h1><p id="sum"></p><div class="acts"><button class="btn" data-a="scan">Add from photo</button><button class="btn pri" data-a="add">Add a book</button></div></header><div id="note"></div>
+  if(!$('#out')){$('#app').innerHTML=`<div class="hero">${art('butterfly')}<header><h1>Library</h1><p id="sum"></p><div class="acts"><button class="btn" data-a="scan">Add from photo</button><button class="btn pri" data-a="add">Add a book</button></div></header></div><div class="wrap"><div id="note"></div>
   <div class="tools"><input type="search" id="q" placeholder="Title, author, series, tag" aria-label="Search books"><select id="sort" aria-label="Sort by">${Object.entries(SORTS).map(([k,v])=>`<option value="${k}"${k===V.sort?' selected':''}>${v[0]}</option>`).join('')}</select><button class="btn" data-a="view"></button></div>
   <div class="tabs" role="group" aria-label="Filter by status">${['',...STATUS].map(s=>`<button data-s="${s}"></button>`).join('')}</div><div id="out"></div>
   <footer><span id="st" role="status"></span><a id="wb" target="_blank" rel="noopener" hidden>Open workbook</a><span>${E(auth.acc.name||auth.acc.email)}</span><button class="btn" data-a="out">Sign out</button></footer></div>`;
@@ -408,7 +454,7 @@ const keepView=()=>localStorage.setItem('library.view',JSON.stringify({sort:V.so
 function status(){const s=$('#st'),n=$('#note');if(!s)return;
   s.textContent={saving:'Saving to OneDrive…',saved:'Saved to OneDrive',error:'Not saved to OneDrive',signin:'Signed out by Microsoft'}[phase]||'';
   n.innerHTML=phase==='signin'?'<div class="note"><p>Your Microsoft sign-in has expired. Changes are kept on this device until you sign in again.</p><button class="btn pri" data-a="in">Sign in again</button></div>':phase==='error'?`<div class="note"><p class="bad">${E(msg)}</p><button class="btn" data-a="retry">Try again</button></div>`:''}
-function gate(err){$('#app').innerHTML=`<div class="gate">${shelf([{id:'',title:'Library',author:'',status:'Reading',pages:640},{id:'',title:'One reader',author:'',status:'',pages:300},{id:'',title:'No late fees',author:'',status:'',pages:420}]).replace(/<button/g,'<span aria-hidden="true"').replace(/<\/button>/g,'</span>').replace(/ data-id=""| aria-label="[^"]*"| title="[^"]*"/g,'')}<h1>Library</h1><p>Your books, kept in a workbook in your OneDrive.</p>${err?`<p class="bad" role="alert">${E(err)}</p>`:''}<button class="btn pri" data-a="in">Sign in with Microsoft</button></div>`}
+function gate(err){$('#app').innerHTML=`<div class="hero gatehero"><div class="gate">${shelf([{id:'',title:'Library',author:'',status:'Reading',pages:640},{id:'',title:'One reader',author:'',status:'',pages:300},{id:'',title:'No late fees',author:'',status:'',pages:420}]).replace(/<button/g,'<span aria-hidden="true"').replace(/<\/button>/g,'</span>').replace(/ data-id=""| aria-label="[^"]*"| title="[^"]*"/g,'')}<h1>Library</h1><p>Your books, kept in a workbook in your OneDrive.</p>${err?`<p class="bad" role="alert">${E(err)}</p>`:''}<button class="btn pri" data-a="in">Sign in with Microsoft</button></div></div>`}
 let toastT=0;function toast(m,undo){const t=$('#toast');t.innerHTML=`<span>${E(m)}</span>${undo?'<button>Undo</button>':''}`;t.hidden=false;if(undo)t.querySelector('button').onclick=()=>{t.hidden=true;undo()};clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,8000)}
 
 function edit(id){const old=S.books.find(b=>b.id===id),b=old||norm({status:V.status||'Want to read',added:today()}),d=$('#dlg');
